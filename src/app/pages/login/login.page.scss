@@ -1,0 +1,51 @@
+.login-container {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+.header-section {
+  text-align: center;
+  margin-bottom: 40px;
+  
+  .header-icon {
+    font-size: 64px;
+    color: var(--ion-color-primary);
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    margin: 0 0 8px 0;
+    color: var(--ion-color-dark);
+  }
+
+  p {
+    margin: 0;
+    color: var(--ion-color-medium);
+  }
+}
+
+ion-list {
+  background: transparent;
+}
+
+ion-item {
+  --background: transparent;
+  --padding-start: 0;
+  margin-bottom: 16px;
+
+  ion-icon[slot="start"] {
+    margin-right: 16px;
+    color: var(--ion-color-medium);
+  }
+}
+
+.register-section {
+  border-top: 1px solid var(--ion-color-light);
+  padding-top: 20px;
+
+  p {
+    margin: 0 0 8px 0;
+    color: var(--ion-color-medium);
+  }
+}

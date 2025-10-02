@@ -1,0 +1,113 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Crear Cuenta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="register-container">
+    <div class="header-section">
+      <ion-icon name="person-add-outline" class="header-icon"></ion-icon>
+      <h2>Crear Cuenta</h2>
+      <p>Regístrate para comenzar a comprar</p>
+    </div>
+
+    <form (ngSubmit)="onRegister()">
+      <ion-list lines="full">
+        <!-- Nombre -->
+        <ion-item>
+          <ion-label position="floating">Nombre Completo</ion-label>
+          <ion-input
+            type="text"
+            [(ngModel)]="name"
+            name="name"
+            placeholder="Juan Pérez"
+            required>
+          </ion-input>
+          <ion-icon name="person-outline" slot="start"></ion-icon>
+        </ion-item>
+
+        <!-- Email -->
+        <ion-item>
+          <ion-label position="floating">Email</ion-label>
+          <ion-input
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            placeholder="ejemplo@correo.com"
+            autocomplete="email"
+            required>
+          </ion-input>
+          <ion-icon name="mail-outline" slot="start"></ion-icon>
+        </ion-item>
+
+        <!-- Contraseña -->
+        <ion-item>
+          <ion-label position="floating">Contraseña</ion-label>
+          <ion-input
+            [type]="showPassword ? 'text' : 'password'"
+            [(ngModel)]="password"
+            name="password"
+            placeholder="Mínimo 6 caracteres"
+            required>
+          </ion-input>
+          <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+          <ion-button
+            fill="clear"
+            slot="end"
+            (click)="togglePassword()">
+            <ion-icon
+              [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+              slot="icon-only">
+            </ion-icon>
+          </ion-button>
+        </ion-item>
+
+        <!-- Confirmar Contraseña -->
+        <ion-item>
+          <ion-label position="floating">Confirmar Contraseña</ion-label>
+          <ion-input
+            [type]="showConfirmPassword ? 'text' : 'password'"
+            [(ngModel)]="confirmPassword"
+            name="confirmPassword"
+            placeholder="Repite tu contraseña"
+            required>
+          </ion-input>
+          <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+          <ion-button
+            fill="clear"
+            slot="end"
+            (click)="toggleConfirmPassword()">
+            <ion-icon
+              [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'"
+              slot="icon-only">
+            </ion-icon>
+          </ion-button>
+        </ion-item>
+      </ion-list>
+
+      <ion-button
+        type="submit"
+        expand="block"
+        class="ion-margin-top"
+        [disabled]="isLoading">
+        <ion-spinner *ngIf="isLoading" slot="start"></ion-spinner>
+        <ion-icon *ngIf="!isLoading" name="checkmark-circle-outline" slot="start"></ion-icon>
+        {{ isLoading ? 'Creando cuenta...' : 'Crear Cuenta' }}
+      </ion-button>
+    </form>
+
+    <div class="login-section ion-text-center ion-margin-top">
+      <p>¿Ya tienes una cuenta?</p>
+      <ion-button
+        fill="clear"
+        size="small"
+        routerLink="/login">
+        Inicia sesión aquí
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,66 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Iniciar Sesión</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="login-container">
+    <div class="header-section">
+      <ion-icon name="lock-closed-outline" class="header-icon"></ion-icon>
+      <h2>Bienvenido</h2>
+      <p>Ingresa a tu cuenta para continuar</p>
+    </div>
+
+    <form (ngSubmit)="onLogin()">
+      <ion-list lines="full">
+        <ion-item>
+          <ion-label position="floating">Email</ion-label>
+          <ion-input 
+            type="email" 
+            [(ngModel)]="email" 
+            name="email"
+            placeholder="tu@email.com"
+            required>
+          </ion-input>
+          <ion-icon name="mail-outline" slot="start"></ion-icon>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Contraseña</ion-label>
+          <ion-input 
+            type="password" 
+            [(ngModel)]="password" 
+            name="password"
+            placeholder="Ingresa tu contraseña"
+            required>
+          </ion-input>
+          <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+        </ion-item>
+      </ion-list>
+
+      <ion-button 
+        type="submit" 
+        expand="block" 
+        class="ion-margin-top"
+        [disabled]="isLoading">
+        <ion-spinner *ngIf="isLoading" slot="start"></ion-spinner>
+        <ion-icon *ngIf="!isLoading" name="log-in-outline" slot="start"></ion-icon>
+        {{ isLoading ? 'Iniciando sesión...' : 'Iniciar Sesión' }}
+      </ion-button>
+    </form>
+
+    <div class="register-section ion-text-center ion-margin-top">
+      <p>¿No tienes una cuenta?</p>
+      <ion-button 
+        fill="clear" 
+        size="small" 
+        routerLink="/register">
+        Regístrate aquí
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

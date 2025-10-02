@@ -1,0 +1,35 @@
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: var(--ion-color-light);
+  border-radius: 25px;
+  padding: 8px;
+  max-width: 200px;
+  margin: 0 auto;
+
+  .quantity-value {
+    font-size: 18px;
+    font-weight: bold;
+    min-width: 40px;
+    text-align: center;
+    color: var(--ion-color-dark);
+  }
+
+  ion-button {
+    --background: white;
+    --color: var(--ion-color-primary);
+    --border-radius: 50%;
+    --border-width: 2px;
+    --border-style: solid;
+    --border-color: var(--ion-color-primary);
+    width: 40px;
+    height: 40px;
+    
+    &:disabled {
+      --color: var(--ion-color-medium);
+      --border-color: var(--ion-color-medium);
+    }
+  }
+}

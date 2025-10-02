@@ -1,0 +1,122 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/products"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle del Producto</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="addToCart()">
+        <ion-icon name="cart-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando producto...</p>
+  </div>
+
+  <!-- Producto -->
+  <div *ngIf="!isLoading && product" class="product-detail">
+    <!-- Imagen del producto -->
+    <div class="product-image">
+      <img [src]="product.image" [alt]="product.name" />
+      <div class="category-badge">{{ product.category }}</div>
+    </div>
+
+    <!-- Información del producto -->
+    <div class="product-info ion-padding">
+      <h1 class="product-name">{{ product.name }}</h1>
+      <p class="product-description">{{ product.description }}</p>
+
+      <!-- Rating -->
+      <div class="rating-section" *ngIf="product.rating">
+        <div class="rating-stars">
+          <ion-icon name="star" *ngFor="let star of [1,2,3,4,5]"></ion-icon>
+        </div>
+        <span class="rating-value">{{ product.rating }}/5</span>
+      </div>
+
+      <!-- Stock -->
+      <div class="stock-section">
+        <ion-icon name="cube-outline"></ion-icon>
+        <span [class.low-stock]="product.stock < 5">
+          {{ product.stock }} unidades disponibles
+        </span>
+      </div>
+
+      <!-- Precio -->
+      <div class="price-section">
+        <span class="price">{{ product.price | currency:'COP':'symbol-narrow':'1.0-0' }}</span>
+      </div>
+
+      <!-- Selector de cantidad -->
+      <div class="quantity-section">
+        <h3>Cantidad:</h3>
+        <div class="quantity-selector">
+          <ion-button
+            fill="solid"
+            color="primary"
+            (click)="decreaseQuantity()"
+            [disabled]="quantity <= 1">
+            <ion-icon name="remove" slot="icon-only"></ion-icon>
+          </ion-button>
+          
+          <span class="quantity-value">{{ quantity }}</span>
+          
+          <ion-button
+            fill="solid"
+            color="primary"
+            (click)="increaseQuantity()"
+            [disabled]="quantity >= product.stock">
+            <ion-icon name="add" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+
+      <!-- Total -->
+      <div class="total-section">
+        <strong>Total: {{ (product.price * quantity) | currency:'COP':'symbol-narrow':'1.0-0' }}</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Producto no encontrado -->
+  <div *ngIf="!isLoading && !product" class="not-found">
+    <ion-icon name="alert-circle-outline"></ion-icon>
+    <h3>Producto no encontrado</h3>
+    <ion-button routerLink="/products">Volver a Productos</ion-button>
+  </div>
+</ion-content>
+
+<!-- Footer con botones de acción -->
+<ion-footer *ngIf="!isLoading && product">
+  <ion-toolbar>
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6">
+          <ion-button
+            expand="block"
+            fill="outline"
+            (click)="addToCart()"
+            [disabled]="product.stock === 0">
+            <ion-icon name="cart-outline" slot="start"></ion-icon>
+            Agregar al Carrito
+          </ion-button>
+        </ion-col>
+        <ion-col size="6">
+          <ion-button
+            expand="block"
+            (click)="buyNow()"
+            [disabled]="product.stock === 0">
+            <ion-icon name="card-outline" slot="start"></ion-icon>
+            Comprar Ahora
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+</ion-footer>

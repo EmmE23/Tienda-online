@@ -1,0 +1,103 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Productos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goToCart()" class="cart-button">
+        <ion-icon name="cart" slot="icon-only"></ion-icon>
+        <ion-badge color="danger" *ngIf="cartItemCount > 0" class="cart-badge">
+          {{ cartItemCount }}
+        </ion-badge>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Barra de búsqueda -->
+  <ion-toolbar>
+    <ion-searchbar
+      [(ngModel)]="searchTerm"
+      (ionInput)="searchProducts()"
+      placeholder="Buscar productos..."
+      animated="true">
+    </ion-searchbar>
+  </ion-toolbar>
+
+  <!-- Filtros por categoría -->
+  <ion-toolbar>
+    <ion-segment
+      [(ngModel)]="selectedCategory"
+      (ionChange)="onCategoryChange($event)"
+      scrollable="true">
+      <ion-segment-button *ngFor="let category of categories" [value]="category">
+        <ion-label>{{ category === 'all' ? 'Todos' : category }}</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando productos...</p>
+  </div>
+
+  <!-- Sin resultados -->
+  <div *ngIf="!isLoading && filteredProducts.length === 0" class="no-results">
+    <ion-icon name="sad-outline" class="no-results-icon"></ion-icon>
+    <h3>No se encontraron productos</h3>
+    <p>Intenta con otros términos de búsqueda</p>
+  </div>
+
+  <!-- Grid de productos -->
+  <ion-grid *ngIf="!isLoading && filteredProducts.length > 0">
+    <ion-row>
+      <ion-col 
+        size="12" 
+        size-sm="6" 
+        size-md="4" 
+        size-lg="3"
+        *ngFor="let product of filteredProducts">
+        
+        <ion-card (click)="goToProductDetail(product)" class="product-card">
+          <div class="image-container">
+            <img [src]="product.image" [alt]="product.name" />
+            <div class="category-badge">{{ product.category }}</div>
+            <div class="stock-badge" [class.low-stock]="product.stock < 5">
+              {{ product.stock }} en stock
+            </div>
+          </div>
+
+          <ion-card-header>
+            <ion-card-subtitle>{{ product.category }}</ion-card-subtitle>
+            <ion-card-title class="product-name">{{ product.name }}</ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            <p class="product-description">{{ product.description }}</p>
+            
+            <div class="price-section">
+              <span class="price-value">{{ product.price | currency:'COP':'symbol-narrow':'1.0-0' }}</span>
+              <div class="rating" *ngIf="product.rating">
+                <ion-icon name="star" *ngFor="let star of [1,2,3,4,5]"></ion-icon>
+                <span>({{ product.rating }})</span>
+              </div>
+            </div>
+
+            <ion-button
+              fill="solid"
+              expand="block"
+              color="primary"
+              (click)="addToCart(product, $event)"
+              [disabled]="product.stock === 0">
+              <ion-icon name="cart-outline" slot="start"></ion-icon>
+              {{ product.stock === 0 ? 'Sin Stock' : 'Agregar al Carrito' }}
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

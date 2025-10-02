@@ -1,0 +1,7 @@
+{
+  "name": "mi-tienda-online",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
